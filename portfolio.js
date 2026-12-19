@@ -27,15 +27,17 @@ document.addEventListener('click',e=>{
  if(!e.composedPath().includes(menu)&&menu.getAttribute('aria-expanded')==='true')toggleMenu(false);
 });
 const pages=[
- ...navLinks.map(a=>[a.textContent,a.pathname,'Page',a.pathname==='/arcade/'?'games play football':'']),
- ['Product resume','/Saksham_Off_Product.pdf','PDF','cv download'],
+ ...navLinks.map(a=>[a.textContent,a.pathname,'Page',a.pathname===portfolioPath('/arcade/')?'games play football':'']),
+ ['GitHub profile','https://github.com/SakshamKakkar','Contact','SakshamKakkar'],
+ ['Matchday Systems on GitHub','https://github.com/SakshamKakkar/matchday-systems','Source','repository project code'],
+ ['Product resume',portfolioPath('/Saksham_Off_Product.pdf'),'PDF','cv download'],
  ...searchCatalog,
  ['Email Saksham','mailto:sakshamkakkarr@gmail.com','Contact','email contact'],
  ['LinkedIn','https://www.linkedin.com/in/sakshamkakkar/','Contact','contact profile']
 ];
 // Keep links from the first portfolio version usable.
 function legacyLink(){
- if(location.pathname!=='/'||!location.hash)return;
+ if(location.pathname!==portfolioBase||!location.hash)return;
  const key=location.hash.slice(1);
  if(!key||key==='top'||key==='main'||key==='home')return;
  const legacy=pages.find(([name,url])=>url.startsWith('/')&&(

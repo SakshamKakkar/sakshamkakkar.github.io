@@ -56,11 +56,11 @@ $('#term').onclick=()=>{
  if(cmd==='clear')out.textContent='';
  else if(cmd==='exit')closeModal();
  else if(cmd==='theme'){cycleTheme();out.append('Theme updated.')}
- else if(['about','experience','arcade'].includes(cmd)){closeModal();location.assign('/'+cmd+'/')}
+ else if(['about','experience','arcade'].includes(cmd)){closeModal();location.assign(portfolioPath('/'+cmd+'/'))}
  else if(cmd==='resume'){const link=$('.resume').cloneNode(true);out.append(link)}
- else if(cmd==='projects'){out.append(searchCatalog.filter(item=>item[2]==='Project').map(item=>item[0]).join('\n'));out.append('\n');const link=document.createElement('a');link.href='/projects/';link.textContent='View all projects';link.onclick=closeModal;out.append(link)}
+ else if(cmd==='projects'){out.append(searchCatalog.filter(item=>item[2]==='Project').map(item=>item[0]).join('\n'));out.append('\n');const link=document.createElement('a');link.href=portfolioPath('/projects/');link.textContent='View all projects';link.onclick=closeModal;out.append(link)}
 
- else if(cmd==='games'||cmd==='open 9')location.assign(cmd==='games'?'/arcade/':'/arcade/penalty/');
+ else if(cmd==='games'||cmd==='open 9')location.assign(portfolioPath(cmd==='games'?'/arcade/':'/arcade/penalty/'));
  else if(cmd==='playground')out.append(projects.map((p,i)=>(i+1)+'  '+p.name+' / '+p.copy).join('\n'));
  else if(/^open [1-8]$/.test(cmd)){location.assign(projects[Number(cmd.at(-1))-1].url)}
  else out.append(help);

@@ -27,7 +27,7 @@ if($('#field')){
  <g transform="translate(340 225)" stroke="#26203b" stroke-width="2.2" fill="#26203b">
  <circle r="26" fill="#fffdf1"/><path d="M0-11 11-3 7 9H-7L-11-3ZM-9-24 0-18 9-24Q0-28-9-24ZM23-12 17-5 23 9Q29 0 23-12ZM-23-12 -17-5 -23 9Q-29 0-23-12ZM-19 17 -12 15 -4 25ZM18 18 12 15 4 25Z"/>
  <path d="M0-11V-20M-11-3-19-6M11-3 19-6M-7 9-13 17M7 9 13 17" fill="none"/></g></svg>
- ${team.map(([name,n,x,y,c,,,url])=>`<a class="shirt" aria-label="${name}" style="left:${x}%;top:${y}%;--ink:${c}" href="${url}">${shirt(n,c)}<span>${name}</span></a>`).join('')}`;
+ ${team.map(([name,n,x,y,c,,,url])=>`<a class="shirt" aria-label="${name}" style="left:${x}%;top:${y}%;--ink:${c}" href="${portfolioPath(url)}">${shirt(n,c)}<span>${name}</span></a>`).join('')}`;
  $('#filters').innerHTML=['All','Python','SQL','JavaScript','ML','AI','C++','Vision'].map((f,i)=>`<button aria-pressed="${!i}">${f}</button>`).join('');
  const links=$('#field').querySelectorAll('.shirt');
  let selected='All';

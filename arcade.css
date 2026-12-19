@@ -10,10 +10,10 @@ header #nav:before{right:1.65em}
  header #nav{gap:9px;font-size:.9rem}
 }
 @media(max-width:600px){
- header #nav a[href="/playground/"]{font-size:0}
- header #nav a[href="/playground/"]:before{content:"Labs";font-size:clamp(.7rem,3vw,.875rem)}
+ header #nav a[href$="/playground/"]{font-size:0}
+ header #nav a[href$="/playground/"]:before{content:"Labs";font-size:clamp(.7rem,3vw,.875rem)}
  header #nav .wideNav{display:none}
- header #nav a[href="/source/"]{text-transform:capitalize}
+ header #nav a[href$="/source/"]{text-transform:capitalize}
  header #nav{gap:4px;font-size:clamp(.72rem,3vw,.875rem)}
 }
 @media(max-width:355px){

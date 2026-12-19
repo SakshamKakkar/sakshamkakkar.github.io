@@ -45,7 +45,7 @@ function scoutLab(root,pro=null){
  <label>Rank by<select id="sort"><option value="similar">Similarity</option><option value="fit">Tactical fit</option><option value="value">Fit per €m</option></select></label>
  </div>
  <div role="status"></div><div id="compare"></div><div id="rank"></div>
- <div class="row"><label class="btn">Import CSV<input hidden type="file" accept=".csv" id="csv"></label><a class="btn" href="/players.csv" download>Sample CSV</a><button class="btn" id="restore">Reset</button></div>
+ <div class="row"><label class="btn">Import CSV<input hidden type="file" accept=".csv" id="csv"></label><a class="btn" href="${portfolioPath('/players.csv')}" download>Sample CSV</a><button class="btn" id="restore">Reset</button></div>
  </div>
  ${notes(['Player ratings','Weighted distance','Budget filter','Shortlist'],'Ratings use a common 0–100 scale. Similarity is 100 minus weighted root mean square distance to the reference. Fit is a weighted mean. Fit per €m is a simple value proxy. The query parser recognises positions, tactics and budget phrases such as “pressing wingers under €25m”.',
  'Use the CSV header as provided. Each row needs a role, age, price in millions of euros and five ratings. Use simple comma-separated fields without embedded commas. Files stay on this device. The sample data and prices are fictional.')}`;

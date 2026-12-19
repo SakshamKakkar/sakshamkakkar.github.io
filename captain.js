@@ -15,7 +15,7 @@ let n=0;
 try{n=Math.abs(parseInt(sessionStorage.getItem('captainStory'),10)||0)%stories.length}catch{}
 function tell(){
  const [title,field,code,path,label]=stories[n];
- $('#captainText').innerHTML=`<h3>${title}</h3><p><b>On the pitch</b> ${field}</p><p><b>In the code</b> ${code}</p><a href="${path.startsWith('/')?path:'/playground/'+path+'/'}">Explore ${label}</a>`;
+ $('#captainText').innerHTML=`<h3>${title}</h3><p><b>On the pitch</b> ${field}</p><p><b>In the code</b> ${code}</p><a href="${portfolioPath(path.startsWith('/')?path:'/playground/'+path+'/')}">Explore ${label}</a>`;
  $('#storyCount').textContent=(n+1)+' / '+stories.length;
  try{sessionStorage.setItem('captainStory',n)}catch{}
 }

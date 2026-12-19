@@ -1,4 +1,4 @@
-@font-face{font-family:Grotesk;src:url('/fonts/SpaceGrotesk_700Bold.ttf');font-weight:700;font-display:swap}
+@font-face{font-family:Grotesk;src:url('fonts/SpaceGrotesk_700Bold.ttf');font-weight:700;font-display:swap}
 :root{--end:var(--layer);--display:Grotesk,DM,sans-serif}
 :root[data-mode=sunny]:not(.light){color-scheme:light;--base:#ffdf63;--text:#321442;--mid:#493352;--mute:#58405c;--layer:#fffdf4;--accent:#b10d60;--orange:#a6350d;--purple:#5821aa;--line:#33134230;--edge:#34134947;--end:#fffdf5}
 header{--base:#100d0b;--text:#fcf6eb;--mid:#d0c4b6;--mute:#bbae9e;--line:#342d27;--edge:#433b33;--layer:#1b1713;--accent:#ffbc48;color:var(--text);font-family:var(--display)}
@@ -16,7 +16,7 @@ header #nav{font-size:clamp(.97rem,1.25vw,1.13rem)}
 .eyebrow{font-size:.84rem;font-weight:400;letter-spacing:.09em}
 .intro p:not(.bio){font-size:clamp(1.16rem,1.57vw,1.5rem);width:96%;line-height:1.45;letter-spacing:-.025em}
 .intro .bio{font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.6}
-.social,.social a{color:var(--text)}.social{gap:22px}.social a{gap:7px}.social a:hover{color:var(--accent)}
+.social,.social a{color:var(--text)}.social{gap:16px;flex-wrap:wrap}.social a{gap:7px}.social a:hover{color:var(--accent)}
 .localLine,.localLine span,.bottomLine a{display:flex;align-items:center;gap:8px}
 .localLine{margin-top:27px;border-top:1px solid var(--line);padding-top:18px;width:92%;justify-content:space-between}
 .localLine time{font: .9rem var(--mono)}
@@ -170,10 +170,10 @@ body:not([data-section=home]) main .labIntro h1{font-size:clamp(2.2rem,4vw,3.8re
 }
 @media(max-width:382px){
  header #nav .wideNav{display:none}
- header #nav a[href="/source/"]{text-transform:capitalize}
+ header #nav a[href$="/source/"]{text-transform:capitalize}
  header #nav:before{right:13px}
 }
 @media(min-width:383px) and (max-width:439px){
- header #nav a[href="/source/"] .wideNav{display:none}
- header #nav a[href="/source/"]{text-transform:capitalize}
+ header #nav a[href$="/source/"] .wideNav{display:none}
+ header #nav a[href$="/source/"]{text-transform:capitalize}
 }

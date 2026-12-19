@@ -16,7 +16,7 @@ function newArt(i){
  return `<svg viewBox="0 0 400 215" aria-hidden="true"><defs><pattern id="g${i}" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="${c}" opacity=".4"/></pattern></defs><rect width="400" height="215" fill="${blue?'#0b2032':'#2b1623'}"/><rect width="400" height="215" fill="url(#g${i})"/>${diagram}</svg>`
 }
 function notes(steps,detail,proof){
- return `<details class="notes"><summary>Architecture &amp; tests</summary><div class="steps">${steps.map(t=>`<span>${t}</span>`).join('')}</div><p>${detail}</p><p>${proof}</p><a class="btn" href="/matchday-kit.zip" download>Download source &amp; tests</a></details>`;
+ return `<details class="notes"><summary>Architecture &amp; tests</summary><div class="steps">${steps.map(t=>`<span>${t}</span>`).join('')}</div><p>${detail}</p><p>${proof}</p><a class="btn" href="${portfolioPath('/matchday-kit.zip')}" download>Download source &amp; tests</a></details>`;
 }
 function group(items){
  return `<div class="row">${items.map(([id,label])=>`<button class="btn" id="${id}">${label}</button>`).join('')}</div>`
